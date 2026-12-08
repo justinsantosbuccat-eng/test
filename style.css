@@ -1,1 +1,234 @@
+/* Cell Quest — visual refresh and accessible theme support.
+   Link this file after the existing inline styles with:
+   <link rel="stylesheet" href="style.css">
+   Set data-theme="light" or data-theme="dark" on <html> to override the
+   system preference; without an override, the operating-system theme is used. */
 
+:root {
+  color-scheme: light;
+  --blue: #1769e0;
+  --navy: #102844;
+  --ink: #172f4a;
+  --muted: #647a93;
+  --line: #d7e3ef;
+  --gold: #ffc857;
+  --green: #277a55;
+  --red: #b6465c;
+  --radius: 22px;
+  --page: #f2f7fc;
+  --surface: #ffffff;
+  --surface-soft: #f5f9fe;
+  --surface-raised: #ffffff;
+  --shadow: 0 16px 42px rgb(22 53 89 / 10%);
+  --focus: #e6a700;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --blue: #78adff;
+    --navy: #e6f0ff;
+    --ink: #e2ecf8;
+    --muted: #a4b7ce;
+    --line: #31465f;
+    --green: #8ed3a9;
+    --red: #ff9aab;
+    --page: #0c1522;
+    --surface: #152235;
+    --surface-soft: #1b2b40;
+    --surface-raised: #20334b;
+    --shadow: 0 16px 42px rgb(0 0 0 / 28%);
+    --focus: #ffd166;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --blue: #78adff;
+  --navy: #e6f0ff;
+  --ink: #e2ecf8;
+  --muted: #a4b7ce;
+  --line: #31465f;
+  --green: #8ed3a9;
+  --red: #ff9aab;
+  --page: #0c1522;
+  --surface: #152235;
+  --surface-soft: #1b2b40;
+  --surface-raised: #20334b;
+  --shadow: 0 16px 42px rgb(0 0 0 / 28%);
+  --focus: #ffd166;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  color: var(--ink) !important;
+  background:
+    radial-gradient(ellipse at 4% 2%, rgb(91 167 255 / 13%), transparent 34rem),
+    radial-gradient(ellipse at 96% 28%, rgb(118 216 190 / 10%), transparent 30rem),
+    var(--page) !important;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+button { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background-color .18s ease; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 3px;
+}
+button:active:not(:disabled) { transform: translateY(1px) scale(.99); }
+
+.topbar {
+  background: color-mix(in srgb, var(--surface) 90%, transparent) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 5px 22px rgb(24 53 83 / 5%);
+  backdrop-filter: blur(16px);
+}
+.brand { color: var(--ink); }
+.brand small, .header-tag { color: var(--muted) !important; }
+.brand-mark { box-shadow: 0 7px 18px color-mix(in srgb, var(--blue) 27%, transparent); }
+
+.panel {
+  color: var(--ink);
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  box-shadow: var(--shadow) !important;
+}
+.landing {
+  overflow: hidden;
+  isolation: isolate;
+}
+.landing::before {
+  position: absolute;
+  z-index: -1;
+  inset: auto -90px -175px auto;
+  width: 330px;
+  height: 330px;
+  border: 1px solid color-mix(in srgb, var(--blue) 17%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 35px color-mix(in srgb, var(--blue) 4%, transparent), 0 0 0 72px color-mix(in srgb, var(--blue) 3%, transparent);
+  content: "";
+}
+.landing h1, .app-heading h1, .workbench h2, .completion h1, .assessment h3 { color: var(--ink); }
+.landing h1 span { color: var(--blue); }
+.lead, .app-heading p, .stage-description, .completion > p { color: var(--muted) !important; }
+.fact-card {
+  border-color: var(--line) !important;
+  background: linear-gradient(140deg, var(--surface-soft), var(--surface)) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%);
+}
+.fact-card h2 { color: var(--ink); }
+.fact-card p { color: var(--muted) !important; }
+.fact-count, .eyebrow, .stage-kicker { color: var(--blue) !important; }
+
+.primary {
+  background: linear-gradient(135deg, #287ef4, #155ac4) !important;
+  box-shadow: 0 7px 16px rgb(23 105 224 / 24%);
+}
+.primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px rgb(23 105 224 / 32%); }
+.secondary, .restart {
+  color: var(--ink) !important;
+  background: var(--surface-soft) !important;
+  border-color: var(--line) !important;
+}
+.secondary:hover:not(:disabled), .restart:hover { border-color: var(--blue) !important; transform: translateY(-1px); }
+.restart { display: none; }
+
+.progress-pill, .mode-label {
+  color: var(--muted) !important;
+  background: var(--surface-soft) !important;
+  border-color: var(--line) !important;
+}
+.stage-map { gap: 11px !important; }
+.map-step {
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 3px 10px rgb(22 53 89 / 4%);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
+}
+.map-step:not(:disabled):hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgb(22 53 89 / 10%); }
+.map-step[aria-current="step"] { box-shadow: 0 0 0 2px var(--tone), 0 8px 18px color-mix(in srgb, var(--tone) 17%, transparent); }
+.map-step small { color: var(--muted) !important; }
+
+.workbench { overflow: hidden; }
+.game-area {
+  border-color: var(--line) !important;
+  background: linear-gradient(145deg, var(--surface-soft), var(--surface)) !important;
+}
+.game-instructions, .hint-text, .model-label, .game-progress { color: var(--muted) !important; }
+.model-wrap {
+  overflow: hidden;
+  border-color: var(--line) !important;
+  background: radial-gradient(ellipse at center, var(--surface-raised), var(--surface-soft)) !important;
+  box-shadow: inset 0 1px 12px rgb(22 53 89 / 5%);
+}
+.cell-model { min-height: 145px; overflow: visible; }
+.model-caption { color: var(--muted) !important; }
+.mol { fill: var(--ink) !important; }
+.small-label { fill: var(--muted) !important; }
+.model-hotspot { transform-box: fill-box; transform-origin: center; }
+.model-hotspot circle, .model-hotspot rect, .model-hotspot path {
+  transition: stroke .15s ease, filter .15s ease, transform .2s ease;
+}
+.model-hotspot:hover circle, .model-hotspot:hover rect, .model-hotspot:hover path,
+.model-hotspot:focus-visible circle, .model-hotspot:focus-visible rect, .model-hotspot:focus-visible path {
+  stroke: var(--focus) !important;
+  stroke-width: 4 !important;
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--focus) 70%, transparent));
+}
+.model-hotspot.is-target { animation: target-pulse 1.8s ease-in-out infinite; }
+@keyframes target-pulse {
+  0%, 100% { filter: drop-shadow(0 0 0 color-mix(in srgb, var(--focus) 0%, transparent)); }
+  50% { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--focus) 55%, transparent)); }
+}
+.game-track { background: color-mix(in srgb, var(--line) 75%, transparent) !important; }
+.game-fill { background: linear-gradient(90deg, #1d72e6, #54c7c0) !important; }
+.game-option, .answer-option {
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 2px 6px rgb(22 53 89 / 4%);
+}
+.game-option:hover:not(:disabled), .answer-option:hover:not(:disabled) {
+  background: var(--surface-soft) !important;
+  border-color: var(--blue) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 15px rgb(22 53 89 / 9%);
+}
+.game-option.correct, .answer-option.correct { border-color: #54a879 !important; background: color-mix(in srgb, #54a879 15%, var(--surface)) !important; }
+.game-option.incorrect, .answer-option.incorrect { border-color: var(--red) !important; background: color-mix(in srgb, var(--red) 12%, var(--surface)) !important; }
+.interaction-feedback { color: var(--muted) !important; }
+.interaction-feedback.good { color: var(--green) !important; }
+.interaction-feedback.bad { color: var(--red) !important; }
+.assessment { color: var(--ink); background: var(--surface-soft) !important; border-color: var(--line) !important; }
+.assessment-intro { color: var(--muted) !important; }
+.assessment-status { color: var(--muted) !important; }
+.assessment-result { color: var(--green) !important; background: color-mix(in srgb, var(--green) 12%, var(--surface)) !important; }
+.stats-grid { gap: 12px; }
+.stat-card, .completion-stages { color: var(--ink); background: var(--surface-soft) !important; border-color: var(--line) !important; }
+.stat-card span, .completion-stages li { color: var(--muted) !important; }
+.stat-card strong { color: var(--ink); }
+.completion-stages h2 { color: var(--ink); }
+
+footer { color: var(--muted) !important; }
+.toast { background: var(--navy) !important; color: var(--surface) !important; box-shadow: var(--shadow); }
+
+@media (max-width: 680px) {
+  .topbar { min-height: 60px; }
+  .brand { font-size: 17px; }
+  .cell-model { min-height: 125px; }
+  .model-label { font-size: 8px !important; }
+  .game-option, .answer-option { min-height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
