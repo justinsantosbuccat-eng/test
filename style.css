@@ -9,7 +9,7 @@
   --blue: #1769e0;
   --navy: #102844;
   --ink: #172f4a;
-  --muted: #647a93;
+  --muted: #4f6680;
   --line: #d7e3ef;
   --gold: #ffc857;
   --green: #277a55;
@@ -133,6 +133,56 @@ main:has(#landing[hidden]) .hero-visual { display: none; }
 .stat-card strong, .completion-stages h2 { color: var(--ink); }
 footer { color: var(--muted) !important; }
 .toast { background: var(--navy) !important; color: var(--surface) !important; box-shadow: var(--shadow); }
+
+:root[data-theme="light"] .brand small,
+:root[data-theme="light"] .header-tag,
+:root[data-theme="light"] .fact-count,
+:root[data-theme="light"] .landing-note,
+:root[data-theme="light"] .map-step small,
+:root[data-theme="light"] .mode-label,
+:root[data-theme="light"] .model-label,
+:root[data-theme="light"] .model-caption,
+:root[data-theme="light"] .game-progress,
+:root[data-theme="light"] .hint-text,
+:root[data-theme="light"] .assessment-status,
+:root[data-theme="light"] .stat-card span,
+:root[data-theme="light"] footer {
+  color: #465e79 !important;
+}
+
+:root[data-theme="light"] .mol {
+  fill: #263f5b !important;
+}
+
+:root[data-theme="light"] .small-label {
+  fill: #465e79 !important;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .brand small,
+  :root:not([data-theme]) .header-tag,
+  :root:not([data-theme]) .fact-count,
+  :root:not([data-theme]) .landing-note,
+  :root:not([data-theme]) .map-step small,
+  :root:not([data-theme]) .mode-label,
+  :root:not([data-theme]) .model-label,
+  :root:not([data-theme]) .model-caption,
+  :root:not([data-theme]) .game-progress,
+  :root:not([data-theme]) .hint-text,
+  :root:not([data-theme]) .assessment-status,
+  :root:not([data-theme]) .stat-card span,
+  :root:not([data-theme]) footer {
+    color: #465e79 !important;
+  }
+
+  :root:not([data-theme]) .mol {
+    fill: #263f5b !important;
+  }
+
+  :root:not([data-theme]) .small-label {
+    fill: #465e79 !important;
+  }
+}
 
 /* Give the pathway diagrams depth while keeping their labels crisp and readable. */
 .cell-model { filter: drop-shadow(0 7px 8px rgb(25 55 86 / 10%)); }
