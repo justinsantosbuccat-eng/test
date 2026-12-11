@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" fill="none">
+  <defs>
+    <linearGradient id="cell" x1="106" y1="31" x2="564" y2="232" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDF5FF"/>
+      <stop offset="1" stop-color="#A8D9F3"/>
+    </linearGradient>
+    <linearGradient id="mito" x1="297" y1="94" x2="472" y2="178" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD98B"/>
+      <stop offset="1" stop-color="#F29C6D"/>
+    </linearGradient>
+    <linearGradient id="nucleus" x1="145" y1="82" x2="286" y2="170" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9B0FF"/>
+      <stop offset="1" stop-color="#8A81E8"/>
+    </linearGradient>
+    <filter id="shadow" x="48" y="12" width="551" height="240" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dy="8"/>
+      <feColorMatrix values="0 0 0 0 0.12 0 0 0 0 0.3 0 0 0 0 0.48 0 0 0 .2 0"/>
+      <feBlend in2="SourceGraphic" result="shadow"/>
+      <feBlend in="SourceGraphic" in2="shadow" result="shape"/>
+    </filter>
+  </defs>
+  <ellipse cx="327" cy="210" rx="246" ry="20" fill="#6BA8CF" opacity=".14"/>
+  <g filter="url(#shadow)">
+    <path d="M92 124c0-53 77-93 214-93s215 40 215 93-78 94-215 94S92 177 92 124Z" fill="url(#cell)" stroke="#77B5D9" stroke-width="3"/>
+    <path d="M100 121c17-41 91-70 206-70 116 0 190 29 207 70" stroke="white" stroke-opacity=".72" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="216" cy="126" rx="68" ry="46" fill="url(#nucleus)" stroke="#7067CF" stroke-width="3"/>
+    <ellipse cx="216" cy="126" rx="49" ry="32" stroke="#E4DFFF" stroke-opacity=".85" stroke-width="3"/>
+    <circle cx="230" cy="122" r="13" fill="#726ACD" opacity=".62"/>
+    <path d="M332 124c0-20 23-37 60-37 37 0 60 17 60 37s-23 37-60 37c-37 0-60-17-60-37Z" fill="url(#mito)" stroke="#D77758" stroke-width="3"/>
+    <path d="M347 124c8-12 15 12 23 0s15-12 23 0 15 12 23 0 15-12 24 0" stroke="#FFF1C9" stroke-width="5" stroke-linecap="round"/>
+    <path d="M354 137c8-10 14 9 22 0s14-10 22 0 14 10 22 0 14-10 22 0" stroke="#D77758" stroke-opacity=".72" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="152" cy="166" r="7" fill="#77C7B4"/>
+    <circle cx="296" cy="83" r="6" fill="#77C7B4"/>
+    <circle cx="289" cy="173" r="9" fill="#77C7B4"/>
+    <circle cx="487" cy="113" r="6" fill="#77C7B4"/>
+    <circle cx="502" cy="146" r="4" fill="#77C7B4"/>
+  </g>
+  <g stroke="#6D91AD" stroke-width="1.5" stroke-dasharray="4 5">
+    <path d="m190 81-18-28h-53"/>
+    <path d="m397 88 22-34h58"/>
+    <path d="m398 160 23 33h55"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">
+    <text x="66" y="51" fill="#597B98">NUCLEUS</text>
+    <text x="486" y="52" fill="#B56B50">MITOCHONDRION</text>
+    <text x="483" y="199" fill="#536F88">FOLDED INNER MEMBRANE</text>
+  </g>
+  <g>
+    <circle cx="604" cy="77" r="25" fill="#FFF2CC" stroke="#EDBF53" stroke-width="2"/>
+    <text x="604" y="81" text-anchor="middle" fill="#8C691B" font-family="Arial,sans-serif" font-size="11" font-weight="800">ATP</text>
+    <path d="M568 88c-17 11-27 21-37 36" stroke="#EDBF53" stroke-width="2" stroke-dasharray="4 5"/>
+    <circle cx="654" cy="155" r="17" fill="#E4F4FF" stroke="#70B0DB" stroke-width="2"/>
+    <text x="654" y="159" text-anchor="middle" fill="#477A9B" font-family="Arial,sans-serif" font-size="10" font-weight="800">O₂</text>
+    <circle cx="586" cy="176" r="8" fill="#B5E5D9"/>
+    <circle cx="623" cy="200" r="5" fill="#B5E5D9"/>
+    <circle cx="671" cy="105" r="6" fill="#B5E5D9"/>
+  </g>
+</svg>
