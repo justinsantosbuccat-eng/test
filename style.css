@@ -107,8 +107,8 @@ main:has(#landing[hidden]) .hero-visual { display: none; }
 .cell-model path:not([stroke-dasharray]) { filter: drop-shadow(0 1px 1px rgb(30 69 102 / 12%)); }
 .model-wrap:hover .cell-model { transform: perspective(1000px) rotateX(2deg) rotateY(-1deg) translateY(-1px); }
 .model-caption { color: var(--muted) !important; }
-.mol { fill: var(--ink) !important; }
-.small-label { fill: var(--muted) !important; }
+.mol { fill: #263f5b !important; }
+.small-label { fill: #465e79 !important; }
 .model-hotspot { transform-box: fill-box; transform-origin: center; }
 .model-hotspot circle, .model-hotspot rect, .model-hotspot path { transition: stroke .15s ease, filter .15s ease, transform .2s ease; }
 .model-hotspot:hover circle, .model-hotspot:hover rect, .model-hotspot:hover path, .model-hotspot:focus-visible circle, .model-hotspot:focus-visible rect, .model-hotspot:focus-visible path { stroke: var(--focus) !important; stroke-width: 4 !important; filter: drop-shadow(0 0 7px color-mix(in srgb, var(--focus) 70%, transparent)); }
